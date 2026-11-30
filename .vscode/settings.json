@@ -1,0 +1,8 @@
+{
+    "cucumber.features": [
+        "bdd/features/**/*.feature"
+    ],
+    "cucumber.glue": [
+        "bdd/steps/**/*.step.ts"
+    ]
+}

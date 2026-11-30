@@ -1,0 +1,8 @@
+{
+  "default": {
+    "paths": ["bddworld/features/**/*.feature"],
+    "import": ["bddworld/support/*.ts","bddworld/steps/*.step.ts"],
+    "format": ["progress", "html:bddworld/reports/cucumber-report.html"],
+    "formatOptions": { "snippetInterface": "async-await" }
+  }
+}

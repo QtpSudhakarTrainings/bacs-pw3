@@ -1,0 +1,8 @@
+{
+    "user1":"sudhakar",
+    "user2":"balu",
+    "user3": {
+        "username": "admin",
+        "password": "admin123"
+    }
+}

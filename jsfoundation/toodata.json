@@ -1,0 +1,14 @@
+{
+    "tool1data":{
+        "name": "playwright",
+        "version": 1.65,
+        "languages": ["JavaScript", "TypeScript", "Java", "Python"],
+        "testframeworkintegrated": true
+    },
+    "tool2data":{
+        "name": "selenium",
+        "version": 4.0,
+        "languages": ["Java", "Python", "C#", "Ruby"],
+        "testframeworkintegrated": false
+    }
+}

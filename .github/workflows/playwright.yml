@@ -1,0 +1,49 @@
+name: Playwright Tests
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    # Bring back the dashboard history so the trend, per-test history and
+    # "changes since last run" work across CI runs.
+    - name: Restore dashboard history
+      uses: actions/cache/restore@v4
+      with:
+        path: dashboard-report/history.json
+        key: dashboard-history-${{ github.ref_name }}-${{ github.run_id }}
+        restore-keys: |
+          dashboard-history-${{ github.ref_name }}-
+          dashboard-history-
+    - name: Run Playwright tests
+      run: npx playwright test
+    - name: Save dashboard history
+      if: ${{ !cancelled() }}
+      uses: actions/cache/save@v4
+      with:
+        path: dashboard-report/history.json
+        key: dashboard-history-${{ github.ref_name }}-${{ github.run_id }}
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: dashboard-report
+        path: dashboard-report/
+        retention-days: 30

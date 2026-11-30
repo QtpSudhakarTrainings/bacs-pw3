@@ -1,0 +1,90 @@
+<html>
+
+<head>
+    <title>Sample Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            align-items: center;
+        }
+        table {
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+        }
+
+        input, select {
+            margin-bottom: 10px;
+            color: green;
+        }
+        .demo{
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="demo">Welcome to the Sample Page</h1>
+
+    <p>This is a sample paragraph on the sample page.</p>
+
+    <table>
+        <tr class="demo">
+            <td>FirstName:</td>
+            <td><input type="text" id="firstname" aria-label="First Name" name="firstname"></td>
+        </tr>
+        <tr>
+            <td><label for="lastname">LastName:</label></td>
+            <td><input type="text" id="lastname" aria-label="Last Name" name="lastname"></td>
+        </tr>
+        <tr>
+            <td><label for="email">Email:</label></td>
+            <td><input type="text" id="email" name="email"></td>
+        </tr>
+        <tr>
+            <td>Country:</td>
+            <td>
+                <select name="country">
+                    <option value="usa">USA</option>
+                    <option value="canada">Canada</option>
+                    <option value="uk">UK</option>
+                    <option value="australia">Australia</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Gender:</td>
+            <td>
+                <input type="radio" name="gender" value="male"> Male
+                <input type="radio" name="gender" value="female"> Female
+                <input type="radio" name="gender" value="other"> Other
+            </td>
+        </tr>
+        <tr>
+            <td>Accept Terms and Conditions:</td>
+            <td><input type="checkbox" name="accept"></td>
+        </tr>
+    <tr>
+        <td colspan="2" style="text-align: center;">
+            <input type="button" value="Register" onclick="register()">
+        </td>
+    </tr>
+    </table>
+
+    <script>
+        // You can add JavaScript code here if needed
+        function register() {
+            //access elements using css selectors
+            let firstname = document.querySelector("#firstname").value;
+            let lastname = document.querySelector("#lastname").value;
+            let email = document.getElementById("email").value;
+            alert("Register button clicked!\nFirst Name: " + firstname + "\nLast Name: " + lastname + "\nEmail: " + email);
+        }
+    </script>
+</body>
+
+</html>

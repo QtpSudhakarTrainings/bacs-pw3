@@ -1,0 +1,18 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/dashboard-report/
+/dashboard-report.zip
+.playwright/
+.playwright-mcp/
+.env
+.qa.env
+dev.env
+bddpsd/reports/
+bddworld/reports
+bdd/reports

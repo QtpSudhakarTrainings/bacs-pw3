@@ -1,0 +1,25 @@
+{
+  "name": "bacs-pw3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "t1": "npx playwright test --grep '@smoke'",
+    "bdd-dry": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config bddworld/cucumber.json --dry-run",
+    "bdd": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js --config bddworld/cucumber.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.15"
+  }
+}
