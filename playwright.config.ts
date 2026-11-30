@@ -57,7 +57,7 @@ export default defineConfig({
     
     actionTimeout:10000, // Any action failed, it will maximum wait for this timeout
     navigationTimeout: 10000, // Maximum time to wait for page navigation
-    headless: false, // Run tests in headed mode for better visibility during development
+    headless: !!process.env.CI, // Headed locally for visibility; headless on CI (GitHub runners have no display)
   },
 
   /* Configure projects for major browsers */

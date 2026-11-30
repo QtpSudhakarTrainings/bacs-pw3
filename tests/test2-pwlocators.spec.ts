@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test"
-import testData from "../testdata/test2-pwlocators.json";
+import testData from "../testdata/test2-pwlocators.json"
 
 testData.addemployee.forEach(employee => {
 
