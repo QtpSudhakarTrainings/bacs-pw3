@@ -99,10 +99,10 @@ export default defineConfig({
   ],
 
   // Run your local dev server before starting the tests */
-  webServer: {
-    command: 'npm run start',
-    url: 'http://localhost:5002',
-    reuseExistingServer: !process.env.CI,
-    timeout: 60000 // Maximum time to wait for the dev server to start
-  },
+  // webServer: {
+  //   command: 'npm run start',
+  //   url: 'http://localhost:5002',
+  //   reuseExistingServer: !process.env.CI,
+  //   timeout: 60000 // Maximum time to wait for the dev server to start
+  // },
 });
