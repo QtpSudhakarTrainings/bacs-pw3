@@ -15,12 +15,9 @@ testData.addemployee.forEach(employee => {
 
         await expect(page.getByRole('heading', { name: 'PIM' })).toBeVisible();
         await page.getByRole('link', { name: 'Add Employee' }).click();
-        await Promise.all([
-            page.getByRole('textbox', { name: 'First Name' }).fill("test"),
-            page.getByRole('textbox', { name: 'Last Name' }).fill("user1")
-        ]);
-        // await page.getByRole('textbox', { name: 'First Name' }).fill("test");
-        // await page.getByRole('textbox', { name: 'Last Name' }).fill("user1")
+        // Fill one after the other: parallel fills on the same page race for focus
+        await page.getByRole('textbox', { name: 'First Name' }).fill("test");
+        await page.getByRole('textbox', { name: 'Last Name' }).fill("user1");
 
         await page.getByRole('button', { name: 'Save' }).click();
         await expect(page.getByRole('heading', { name: 'Personal Details' })).toBeVisible();

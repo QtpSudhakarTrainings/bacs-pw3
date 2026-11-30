@@ -4,6 +4,13 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
+
+# Only one Pages deployment at a time; a newer run replaces a queued one.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   test:
     timeout-minutes: 60
@@ -47,3 +54,60 @@ jobs:
         name: dashboard-report
         path: dashboard-report/
         retention-days: 30
+
+    # ---------- GitHub Pages: both reports under one site ----------
+    #   <site>/                     -> landing page with links to both
+    #   <site>/playwright-report/   -> Playwright HTML report
+    #   <site>/dashboard-report/    -> dashboard report
+    - name: Build Pages site
+      if: ${{ !cancelled() }}
+      run: |
+        mkdir -p site
+        [ -d playwright-report ] && cp -r playwright-report site/playwright-report
+        [ -d dashboard-report ] && cp -r dashboard-report site/dashboard-report
+        cat > site/index.html <<EOF
+        <!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Test Reports - ${{ github.repository }}</title>
+          <style>
+            body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; color: #1f2328; }
+            a.card { display: block; padding: 16px 20px; margin: 12px 0; border: 1px solid #d0d7de; border-radius: 8px; text-decoration: none; color: inherit; }
+            a.card:hover { border-color: #0969da; }
+            a.card strong { color: #0969da; font-size: 1.1em; }
+            p.meta { color: #59636e; font-size: 0.9em; }
+          </style>
+        </head>
+        <body>
+          <h1>Test Reports</h1>
+          <p class="meta">Run #${{ github.run_number }} on ${{ github.ref_name }} (commit ${{ github.sha }})</p>
+          <a class="card" href="dashboard-report/"><strong>Dashboard Report</strong><br>Trends, history and changes since the last run</a>
+          <a class="card" href="playwright-report/"><strong>Playwright HTML Report</strong><br>Every test with steps, errors, screenshots and traces</a>
+          <p class="meta"><a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">View this workflow run</a></p>
+        </body>
+        </html>
+        EOF
+    - name: Upload Pages artifact
+      if: ${{ !cancelled() }}
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: site/
+
+  deploy-pages:
+    # Publish even when tests fail (that is when the reports matter most),
+    # but only from pushes to the default branch - not from pull requests.
+    needs: test
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
